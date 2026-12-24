@@ -1,0 +1,93 @@
+.sidebar {
+  width: 220px;
+  height: calc(100vh - 24px);
+  box-sizing: border-box;
+  padding: 0;
+  color: #263247;
+  position: sticky;
+  top: 12px;
+  align-self: flex-start;
+}
+
+
+
+.logocont {
+  /* border: 2px solid black; */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 86px;
+  font-size: 1.35rem;
+  font-weight: bold;
+  padding: 8px 12px;
+  background-color: white;
+  border: 1px solid #e7ebf1;
+  border-radius: 12px;
+  box-shadow: 0 4px 14px rgba(31, 45, 61, 0.07);
+}
+.logolink {
+  color: #3157c8;
+  text-decoration: none;
+}
+
+.navmenu {
+  display: flex;
+  align-items: stretch;
+  background-color: white;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 12px;
+  padding: 18px 12px;
+  /* border: 1px solid #e7ebf1; */
+  border-radius: 12px;
+  box-shadow: 4px 6px 14px rgba(31, 45, 61, 0.07);
+  min-height: calc(100vh - 126px);
+}
+
+.navmenu p {
+  padding: 4px 10px;
+  color: #8993a4;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  margin-bottom: 0px;
+}
+
+.navlist {
+  list-style: none;
+  width: 100%;
+  padding: 0;
+  margin-bottom: 19px;
+}
+.navlist li a {
+  display: block;
+  padding: 9px 10px;
+  border-radius: 8px;
+  text-decoration: none;
+  color: #4d596b;
+  font-size: 0.92rem;
+  transition:
+    background-color 150ms ease,
+    color 150ms ease;
+}
+
+.navlist li a:hover,
+.navlist li a:focus-visible {
+  color: #3157c8;
+  background-color: #eef2ff;
+  outline: none;
+}
+
+@media (max-width: 640px) {
+  .sidebar {
+    position: static;
+    width: 100%;
+    height: auto;
+    overflow-y: visible;
+  }
+
+  .navmenu {
+    min-height: auto;
+  }
+}
