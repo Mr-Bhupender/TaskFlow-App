@@ -1,6 +1,6 @@
 .summaryCont {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
   gap: 16px;
   margin-top: 12px;
   padding: 10px;
@@ -10,6 +10,9 @@
 }
 
 .summaryCard {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
   min-width: 0;
   padding: 18px 20px;
   border: 1px solid #e7ebf1;
@@ -46,25 +49,16 @@
 }
 
 .summaryCard h3 {
+  text-align: center;
   font-size: 1.5rem;
   line-height: 1.2;
 }
 
 .summaryCard p {
+  text-align: center;
   margin-top: 6px;
   margin-bottom: 0px;
   color: #8993a4;
   font-size: 0.875rem;
 }
 
-@media (max-width: 900px) {
-  .summaryCont {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-
-@media (max-width: 480px) {
-  .summaryCont {
-    grid-template-columns: 1fr;
-  }
-}

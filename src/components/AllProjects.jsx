@@ -1,6 +1,7 @@
 import styles from "../styles/AllProjects.module.css";
+import ProjectCard from "./ProjectCard";
 
-const AllProjects = () => {
+const AllProjects = ({ AllProjectsList }) => {
   return (
     <div className={styles.allProject}>
       <div className={styles.searchProjects}>
@@ -20,96 +21,18 @@ const AllProjects = () => {
         </div>
       </div>
       <div className={styles.projectgrid}>
-        <article className={styles.griditem}>
-          <div>
-            <h5>Website Redesign</h5>
-            <button type="button" aria-label="Project actions">⋯</button>
-          </div>
-          <div>
-            <div className={styles.tags}>In Progress</div>
-            <div className={styles.tags}>High</div>
-          </div>
-          <div className={styles.description}>
-            Lorem ipsum dolor sit amet consectetur adipisicing elit. Incidunt
-            illo nisi eligendi aut molestias aperiam deleniti nihil nostrum vel
-            delectus, blanditiis voluptatem, ab non.
-          </div>
-        </article>
-        <article className={styles.griditem}>
-          <div>
-            <h5>Website Redesign</h5>
-            <button type="button" aria-label="Project actions">⋯</button>
-          </div>
-          <div>
-            <div className={styles.tags}>In Progress</div>
-            <div className={styles.tags}>High</div>
-          </div>
-          <div className={styles.description}>
-            Lorem ipsum dolor sit amet consectetur adipisicing elit. Incidunt
-            illo nisi eligendi aut molestias aperiam deleniti nihil nostrum vel
-            delectus, blanditiis voluptatem, ab non.
-          </div>
-        </article>
-        <article className={styles.griditem}>
-          <div>
-            <h5>Website Redesign</h5>
-            <button type="button" aria-label="Project actions">⋯</button>
-          </div>
-          <div>
-            <div className={styles.tags}>In Progress</div>
-            <div className={styles.tags}>High</div>
-          </div>
-          <div className={styles.description}>
-            Lorem ipsum dolor sit amet consectetur adipisicing elit. Incidunt
-            illo nisi eligendi aut molestias aperiam deleniti nihil nostrum vel
-            delectus, blanditiis voluptatem, ab non.
-          </div>
-        </article>
-        <article className={styles.griditem}>
-          <div>
-            <h5>Website Redesign</h5>
-            <button type="button" aria-label="Project actions">⋯</button>
-          </div>
-          <div>
-            <div className={styles.tags}>In Progress</div>
-            <div className={styles.tags}>High</div>
-          </div>
-          <div className={styles.description}>
-            Lorem ipsum dolor sit amet consectetur adipisicing elit. Incidunt
-            illo nisi eligendi aut molestias aperiam deleniti nihil nostrum vel
-            delectus, blanditiis voluptatem, ab non.
-          </div>
-        </article>
-        <article className={styles.griditem}>
-          <div>
-            <h5>Website Redesign</h5>
-            <button type="button" aria-label="Project actions">⋯</button>
-          </div>
-          <div>
-            <div className={styles.tags}>In Progress</div>
-            <div className={styles.tags}>High</div>
-          </div>
-          <div className={styles.description}>
-            Lorem ipsum dolor sit amet consectetur adipisicing elit. Incidunt
-            illo nisi eligendi aut molestias aperiam deleniti nihil nostrum vel
-            delectus, blanditiis voluptatem, ab non.
-          </div>
-        </article>
-        <article className={styles.griditem}>
-          <div>
-            <h5>Website Redesign</h5>
-            <button type="button" aria-label="Project actions">⋯</button>
-          </div>
-          <div>
-            <div className={styles.tags}>In Progress</div>
-            <div className={styles.tags}>High</div>
-          </div>
-          <div className={styles.description}>
-            Lorem ipsum dolor sit amet consectetur adipisicing elit. Incidunt
-            illo nisi eligendi aut molestias aperiam deleniti nihil nostrum vel
-            delectus, blanditiis voluptatem, ab non.
-          </div>
-        </article>
+        {AllProjectsList.map((ProjCard) => {
+          return (
+            <ProjectCard
+              key={ProjCard.heading}
+              heading={ProjCard.heading}
+              button={ProjCard.button}
+              description={ProjCard.description}
+              tag1={ProjCard.tags[0]}
+              tag2={ProjCard.tags[1]}
+            />
+          );
+        })}
       </div>
     </div>
   );
