@@ -21,7 +21,7 @@
   /* padding: 16px 22px; */
 }
 
-.heading {
+.title {
   color: #0a0e14;
   font-size: 1.25rem;
   font-weight: 700;
@@ -160,7 +160,7 @@
   gap: 8px;
 }
 
-.tags {
+.status {
   padding: 5px 9px;
   color: #3157c8;
   background: #eef2ff;
@@ -169,7 +169,7 @@
   font-weight: 600;
 }
 
-.tags:nth-child(2) {
+.status:nth-child(2) {
   color: #a56a0b;
   background: #fff3dc;
 }

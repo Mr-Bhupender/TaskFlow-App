@@ -1,10 +1,20 @@
+import { useState } from "react";
 import "./App.css";
-import AllProjects from "./components/AllProjects";
+import AllProjectsList from "./components/AllProjectList";
 import Header from "./components/Header";
 import Sidebar from "./components/Sidebar";
 import Summary from "./components/Summary";
+import CreateProject from "./components/CreateProject";
+import AllProjectsContextProvider from "./store/AllProjectsContext";
 
-function App() {
+function AppContent() {
+  const [selectedTab, setSelectedTab] = useState("Dashboard");
+
+  // Open the project form when the dashboard's New Project button is clicked.
+  const handleClickNewProjectBtn = () => {
+    setSelectedTab("Project");
+  };
+
   const SummaryCards = [
     {
       number: "156",
@@ -24,51 +34,42 @@ function App() {
     },
   ];
 
-  const AllProjectsobj = [
-    {
-      heading: "Web designing",
-      button: "...",
-      tags: ["In Progress", "High"],
-      description:
-        "Build a responsive, modern web interface that reflects the brand and makes essential content easy to navigate.",
-    },
-    {
-      heading: "Mobile App Develepment",
-      button: "...",
-      tags: ["In Progress", "High"],
-      description:
-        "Develop a cross-platform mobile app with intuitive screens, reliable interactions, and a polished user experience.",
-    },
-    {
-      heading: "Api Integreation",
-      button: "...",
-      tags: ["In Progress", "Medium"],
-      description:
-        "Connect internal and third-party APIs, standardize data flows, and handle authentication and error cases consistently.",
-    },
-    {
-      heading: "Data base Migration",
-      button: "...",
-      tags: ["Completed", "High"],
-      description:
-        "Move application data to the new database securely, preserving integrity and minimizing downtime during the transition.",
-    },
-  ];
+ 
+
   return (
     <div className="app">
       <div className="left">
-        <Sidebar />
+        <Sidebar selectedTab={selectedTab} setSelectedTab={setSelectedTab} />
       </div>
       <div className="right">
         <div className="header">
           <Header />
         </div>
         <div className="main">
-          <Summary SummaryCardsList={SummaryCards} />
-          <AllProjects AllProjectsList={AllProjectsobj} />
+          {selectedTab === "Dashboard" ? (
+            <AllProjectsList
+              onClickNewProject={handleClickNewProjectBtn}
+              summary={<Summary SummaryCardsList={SummaryCards} />}
+            />
+          ) : selectedTab === "Project" ? (
+            <CreateProject />
+          ) : (
+            <section aria-live="polite">
+              <h2>{selectedTab}</h2>
+              <p>This section is not available yet.</p>
+            </section>
+          )}
         </div>
       </div>
     </div>
+  );
+}
+
+function App() {
+  return (
+    <AllProjectsContextProvider>
+      <AppContent />
+    </AllProjectsContextProvider>
   );
 }
 

@@ -1,9 +1,16 @@
-import styles from "../styles/AllProjects.module.css";
+import { useContext } from "react";
+import styles from "../styles/AllProjectsList.module.css";
 import ProjectCard from "./ProjectCard";
+import { AllProjectsContext } from "../store/AllProjectsContextValue";
 
-const AllProjects = ({ AllProjectsList }) => {
+// Show the project list and summary, and call the supplied handler to open the create form.
+const AllProjectsList = ({ onClickNewProject, summary }) => {
+
+  const { handleAllProjects } = useContext(AllProjectsContext);
+  
   return (
     <div className={styles.allProject}>
+      {summary}
       <div className={styles.searchProjects}>
         <div className={styles.heading}>
           <h5>All Projects</h5>
@@ -15,21 +22,24 @@ const AllProjects = ({ AllProjectsList }) => {
           <button type="button" className={styles.filterButton}>
             Filter
           </button>
-          <button type="button" className={styles.newProjectButton}>
+          <button
+            type="button"
+            className={styles.newProjectButton}
+            onClick={onClickNewProject}
+          >
             New Project
           </button>
         </div>
       </div>
       <div className={styles.projectgrid}>
-        {AllProjectsList.map((ProjCard) => {
+        {handleAllProjects.map((ProjCard) => {
           return (
             <ProjectCard
-              key={ProjCard.heading}
-              heading={ProjCard.heading}
+              key={ProjCard.id}
+              title={ProjCard.title}
               button={ProjCard.button}
               description={ProjCard.description}
-              tag1={ProjCard.tags[0]}
-              tag2={ProjCard.tags[1]}
+              status={ProjCard.status}
             />
           );
         })}
@@ -37,4 +47,4 @@ const AllProjects = ({ AllProjectsList }) => {
     </div>
   );
 };
-export default AllProjects;
+export default AllProjectsList;

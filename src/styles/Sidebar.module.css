@@ -79,6 +79,12 @@
   outline: none;
 }
 
+.navlist li a.active {
+  color: #3157c8;
+  background-color: #eef2ff;
+  font-weight: 600;
+}
+
 @media (max-width: 640px) {
   .sidebar {
     position: static;
