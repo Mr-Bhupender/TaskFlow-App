@@ -52,7 +52,7 @@ function AppContent() {
               summary={<Summary SummaryCardsList={SummaryCards} />}
             />
           ) : selectedTab === "Project" ? (
-            <CreateProject />
+            <CreateProject setSelectedTab={setSelectedTab} />
           ) : (
             <section aria-live="polite">
               <h2>{selectedTab}</h2>

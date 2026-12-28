@@ -14,12 +14,12 @@ const AllProjectsContextProvider = ({ children }) => {
   // Start with no projects; this state lasts only while the app is open.
   const [projectList, dispatchProjectList] = useReducer(ProjectListReducer, []);
 
-  const addNewProject = (title, description, status) => {
+  const addNewProject = (title, description, priority) => {
     const newProject = {
       id: crypto.randomUUID(),
       title,
       description,
-      status,
+      priority,
     };
     dispatchProjectList({
       type: "Add_New_Project",

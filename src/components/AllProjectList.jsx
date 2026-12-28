@@ -39,7 +39,7 @@ const AllProjectsList = ({ onClickNewProject, summary }) => {
               title={ProjCard.title}
               button={ProjCard.button}
               description={ProjCard.description}
-              status={ProjCard.status}
+              priority={ProjCard.priority}
             />
           );
         })}

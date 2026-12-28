@@ -1,0 +1,119 @@
+.griditem {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 0;
+  padding: 18px;
+  border: 1px solid #e7ebf1;
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: 0 3px 10px rgba(31, 45, 61, 0.05);
+  transition: border-color 150ms ease, box-shadow 150ms ease, transform 150ms ease;
+}
+
+.griditem:hover {
+  border-color: #cbd5f3;
+  box-shadow: 0 8px 18px rgba(31, 45, 61, 0.09);
+  transform: translateY(-2px);
+}
+
+.griditem > div:first-child {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.griditem h5 {
+  color: #263247;
+  font-size: 1rem;
+  font-weight: 650;
+}
+
+.griditem > div:nth-child(2) {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.priority {
+  padding: 5px 9px;
+  border-radius: 999px;
+  background: #eef2ff;
+  color: #3157c8;
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.priority[data-priority="Medium"] { color: #a56a0b; background: #fff3dc; }
+.priority[data-priority="Low"] { color: #16734a; background: #e8f7ef; }
+
+.description {
+  color: #6e7a8d;
+  font-size: 0.875rem;
+  line-height: 1.55;
+}
+
+.actions {
+  position: relative;
+  flex: 0 0 32px;
+}
+
+.actions > button {
+  display: grid;
+  width: 32px;
+  height: 32px;
+  padding: 0 0 8px;
+  place-items: center;
+  border: 0;
+  border-radius: 7px;
+  background: transparent;
+  color: #6e7a8d;
+  cursor: pointer;
+  font-size: 1.35rem;
+  line-height: 1;
+}
+
+.actions > button:hover,
+.actions > button:focus-visible {
+  color: #3157c8;
+  background: #eef2ff;
+  outline: none;
+}
+
+.menu {
+  position: absolute;
+  z-index: 2;
+  top: 0;
+  left: 100%;
+  display: none;
+  min-width: 140px;
+  margin: 0;
+  padding: 5px;
+  list-style: none;
+  border: 1px solid #e7ebf1;
+  border-radius: 9px;
+  background: #fff;
+  box-shadow: 0 8px 20px rgba(31, 45, 61, 0.14);
+}
+
+.actions:hover .menu,
+.actions:focus-within .menu { display: block; }
+
+.menu button {
+  width: 100%;
+  padding: 8px 10px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: #334155;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.menu button:hover,
+.menu button:focus-visible { background: #f1f5f9; outline: none; }
+.menu .delete { color: #c24141; }
+.menu .delete:hover,
+.menu .delete:focus-visible { background: #fef2f2; }

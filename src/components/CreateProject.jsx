@@ -1,32 +1,20 @@
-import { useContext, useRef } from "react";
+import { useContext, useState } from "react";
 import styles from "../styles/CreateProject.module.css";
 import { AllProjectsContext } from "../store/AllProjectsContextValue";
 
-const CreateProject = () => {
-  //import addNewProject from store  AllProjectsContext
+const CreateProject = ({ setSelectedTab }) => {
   const { addNewProject } = useContext(AllProjectsContext);
-
-  const titleElement = useRef();
-  const descriptionElement = useRef();
-  const statusElement = useRef();
+  const [title, setTitle] = useState("");
+  const [description, setDescription] = useState("");
+  const [priority, setPriority] = useState("");
 
   const handleSubmit = (event) => {
     event.preventDefault();
-
-    // Split statuses at commas, trim extra spaces adn remove empty spaces.
-    const title = titleElement.current.value;
-    const description = descriptionElement.current.value;
-    const status = statusElement.current.value
-      .split(",")
-      .map((item) => item.trim())
-      .filter(Boolean)//removes empty status
-
-    // Reset the form fields after saving their values for the new project.
-    titleElement.current.value = "";
-    descriptionElement.current.value = "";
-    statusElement.current.value = "";
-
-    addNewProject(title, description, status);
+    addNewProject(title, description, priority);
+    setTitle("");
+    setDescription("");
+    setPriority("");
+    setSelectedTab("Dashboard");
   };
 
   return (
@@ -45,7 +33,8 @@ const CreateProject = () => {
           </label>
           <input
             type="text"
-            ref={titleElement}
+            value={title}
+            onChange={(event) => setTitle(event.target.value)}
             className={styles.input}
             id="Project_title"
             placeholder="Enter your Project-Title"
@@ -57,7 +46,8 @@ const CreateProject = () => {
             Description
           </label>
           <textarea
-            ref={descriptionElement}
+            value={description}
+            onChange={(event) => setDescription(event.target.value)}
             className={`${styles.input} ${styles.textarea}`}
             id="Project_description"
             placeholder="Enter post description"
@@ -65,19 +55,25 @@ const CreateProject = () => {
             required
           />
         </div>
-
         <div className={styles.field}>
-          <label htmlFor="Project_status" className={styles.label}>
-            Status
+          <label htmlFor="Project_priority" className={styles.label}>
+            Priority
           </label>
-          <input
-            type="text"
-            ref={statusElement}
-            className={styles.input}
-            id="Project_status"
-            placeholder="Add Status separated by commas"
+          <select
+            name="priority"
+            value={priority}
+            id="Project_priority"
+            className={`${styles.input} ${styles.select}`}
+            onChange={(event) => setPriority(event.target.value)}
             required
-          />
+          >
+            <option value="" disabled>
+              Select a priority
+            </option>
+            <option value="High">High</option>
+            <option value="Medium">Medium</option>
+            <option value="Low">Low</option>
+          </select>
         </div>
         <div className={styles.confirmation}>
           <input type="checkbox" id="confirmProject" required />
@@ -92,4 +88,5 @@ const CreateProject = () => {
     </main>
   );
 };
+
 export default CreateProject;

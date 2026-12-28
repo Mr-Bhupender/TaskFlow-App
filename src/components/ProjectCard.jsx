@@ -1,20 +1,22 @@
-import styles from "../styles/AllProjectsList.module.css";
+import styles from "../styles/ProjectCard.module.css";
 
-const ProjectCard = ({ title, button, status , description }) => {
+const ProjectCard = ({ title, button, priority, description }) => {
   return (
     <article className={styles.griditem}>
       <div>
         <h5>{title}</h5>
-        <button type="button" aria-label="Project actions">
-          {button}
-        </button>
+        <div className={styles.actions}>
+          <button type="button" aria-label="Project actions">{button}</button>
+          <ul className={styles.menu}>
+            <li><button type="button">Edit</button></li>
+            <li><button type="button" className={styles.delete}>Delete</button></li>
+          </ul>
+        </div>
       </div>
       <div>
-        {status.map((item, index) => (
-          <div className={styles.status} key={`${item}-${index}`}>
-            {item}
-          </div>
-        ))}
+        <div className={styles.priority} data-priority={priority}>
+          {priority}
+        </div>
       </div>
       <div className={styles.description}>{description}</div>
     </article>
