@@ -2,15 +2,22 @@ import { useContext, useState } from "react";
 import styles from "../styles/CreateProject.module.css";
 import { AllProjectsContext } from "../store/AllProjectsContextValue";
 
-const CreateProject = ({ setSelectedTab }) => {
-  const { addNewProject } = useContext(AllProjectsContext);
-  const [title, setTitle] = useState("");
-  const [description, setDescription] = useState("");
-  const [priority, setPriority] = useState("");
+const CreateProject = ({ setSelectedTab, editProject }) => {
+  const { addNewProject, updateProject } = useContext(AllProjectsContext);
+
+  const [title, setTitle] = useState(editProject?.title ?? "");
+  const [description, setDescription] = useState(
+    editProject?.description ?? "",
+  );
+  const [priority, setPriority] = useState(editProject?.priority ?? "");
 
   const handleSubmit = (event) => {
     event.preventDefault();
-    addNewProject(title, description, priority);
+    if (editProject) {
+      updateProject({ ...editProject, title, description, priority });
+    } else {
+      addNewProject(title, description, priority);
+    }
     setTitle("");
     setDescription("");
     setPriority("");
@@ -21,8 +28,12 @@ const CreateProject = ({ setSelectedTab }) => {
     <main className={styles.page}>
       <form className={styles.form} onSubmit={handleSubmit}>
         <header className={styles.header}>
-          <span className={styles.eyebrow}>Add a Project</span>
-          <h1 className={styles.title}>Create a Project</h1>
+          <span className={styles.eyebrow}>
+            {editProject ? "Edit a Project" : "Add a Project"}
+          </span>
+          <h1 className={styles.title}>
+            {editProject ? "Update Project" : "Create a Project"}
+          </h1>
           <p className={styles.intro}>
             Write a Project and manage it with the TaskFlow.
           </p>
@@ -82,7 +93,8 @@ const CreateProject = ({ setSelectedTab }) => {
           </label>
         </div>
         <button type="submit" className={styles.submitButton}>
-          Publish Project <span aria-hidden="true">→</span>
+          {editProject ? "Update Project" : "Publish Project"}{" "}
+          <span aria-hidden="true">→</span>
         </button>
       </form>
     </main>

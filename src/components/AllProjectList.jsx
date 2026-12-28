@@ -4,10 +4,14 @@ import ProjectCard from "./ProjectCard";
 import { AllProjectsContext } from "../store/AllProjectsContextValue";
 
 // Show the project list and summary, and call the supplied handler to open the create form.
-const AllProjectsList = ({ onClickNewProject, summary }) => {
-
+const AllProjectsList = ({
+  onClickNewProject,
+  onClickEdit,
+  onClickDelete,
+  summary,
+}) => {
   const { handleAllProjects } = useContext(AllProjectsContext);
-  
+
   return (
     <div className={styles.allProject}>
       {summary}
@@ -40,6 +44,9 @@ const AllProjectsList = ({ onClickNewProject, summary }) => {
               button={ProjCard.button}
               description={ProjCard.description}
               priority={ProjCard.priority}
+              projectId={ProjCard.id}
+              onClickEdit={onClickEdit}
+              onClickDelete={onClickDelete}
             />
           );
         })}
